@@ -1,4 +1,6 @@
 
+# Initial CI pipeline - testing workspace runner
+
 pipelines:
   default:
     - step:
