@@ -1,0 +1,14 @@
+
+pipelines:
+  default:
+    - step:
+        name: First CI Pipeline
+        runs-on:
+          - self.hosted
+          - linux
+        script:
+          - echo "Welcome to AWS DevSecOps Lab"
+          - echo "Pipeline is running successfully"
+          - echo "Checking application files"
+          - ls -la
+          - ls -la src/
