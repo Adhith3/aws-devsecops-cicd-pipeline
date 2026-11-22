@@ -1,12 +1,14 @@
 pipelines:
   default:
     - step:
-        name: First CI Pipeline
+        name: Docker Connectivity Test
         runs-on:
           - self.hosted
           - linux
         script:
-          - echo "SCRIPT EXECUTION STARTED"
-          - date
-          - pwd
-          - echo "SCRIPT EXECUTION COMPLETED"
+          - echo "Testing Docker CLI"
+          - docker --version
+          - echo "Testing Docker daemon connectivity"
+          - docker info
+          - echo "Listing Docker containers"
+          - docker ps -a
