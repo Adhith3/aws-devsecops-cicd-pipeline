@@ -15,3 +15,9 @@ pipelines:
           - 'docker info'
           - 'echo "STEP 3: Listing containers"'
           - 'docker ps -a'
+          - 'echo "STEP 1: Checking Docker CLI"'
+          - docker --version
+          - 'echo "STEP 2: Checking Docker Engine"'
+          - docker info
+          - 'echo "STEP 3: Listing containers"'
+          - docker ps -a
