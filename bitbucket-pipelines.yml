@@ -15,7 +15,7 @@ pipelines:
           - '"$HOME/.local/bin/trivy" --version'
 
           - 'echo "STEP 3: Scanning Docker image with Trivy"'
-          - '"$HOME/.local/bin/trivy" image --severity HIGH,CRITICAL --exit-code 0 aws-devsecops-lab:v1'
+          - '"$HOME/.local/bin/trivy" image --severity HIGH,CRITICAL --exit-code 1 aws-devsecops-lab:v1'
 
           - 'echo "STEP 3: Starting website container"'
           - 'docker run -d --name aws-devsecops-test -p 8080:80 aws-devsecops-lab:v1'
