@@ -29,5 +29,16 @@ pipelines:
           - 'echo "STEP 7: Testing website response"'
           - 'curl -fsS http://localhost:8080 | grep -q "Welcome to AWS DevSecOps Lab!"'
 
-          - 'echo "STEP 8: Website test passed"'
+
+          - 'echo "STEP 8: Authenticating with Amazon ECR"'
+          - 'docker run --rm -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_DEFAULT_REGION amazon/aws-cli:2 ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin 480214343740.dkr.ecr.ap-southeast-2.amazonaws.com'
+
+          - 'echo "STEP 9: Tagging Docker image for ECR"'
+          - 'docker tag aws-devsecops-lab:v3 480214343740.dkr.ecr.ap-southeast-2.amazonaws.com/aws-devsecops-lab:$BITBUCKET_COMMIT'
+
+          - 'echo "STEP 10: Pushing Docker image to ECR"'
+          - 'docker push 480214343740.dkr.ecr.ap-southeast-2.amazonaws.com/aws-devsecops-lab:$BITBUCKET_COMMIT'
+
+          - 'echo "STEP 11: ECR image push completed"'
           - 'docker rm -f aws-devsecops-test'
+          - 'echo "STEP 12: Test container cleanup completed"'
