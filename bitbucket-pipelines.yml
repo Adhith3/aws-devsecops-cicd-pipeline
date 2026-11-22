@@ -6,6 +6,8 @@ pipelines:
         runs-on:
           - self.hosted
           - linux
+        services:
+          - docker
         script:
           - 'echo "STEP 1: Checking Docker CLI"'
           - 'docker --version'
