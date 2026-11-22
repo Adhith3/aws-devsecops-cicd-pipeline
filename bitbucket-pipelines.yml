@@ -5,8 +5,8 @@ pipelines:
         services:
           - docker
         script:
-          - echo "STEP 1: Building website Docker image"
-          - docker build -t aws-devsecops-lab:v1 .
-          - echo "STEP 2: Listing Docker images"
-          - docker images
-          - echo "STEP 3: Docker image build completed"
+          - 'echo "STEP 1: Building website Docker image"'
+          - 'docker build -t aws-devsecops-lab:v1 .'
+          - 'echo "STEP 2: Listing Docker images"'
+          - 'docker images'
+          - 'echo "STEP 3: Docker image build completed"'
