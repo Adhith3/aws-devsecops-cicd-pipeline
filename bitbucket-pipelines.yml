@@ -9,8 +9,13 @@ pipelines:
           - 'echo "STEP 1: Building Docker image"'
           - 'docker build -t aws-devsecops-lab:v1 .'
 
-          - 'echo "STEP 2: Scanning Docker image with Trivy"'
-          - 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL --exit-code 0 aws-devsecops-lab:v1'
+          - 'echo "STEP 2: Installing Trivy"'
+          - 'mkdir -p "$HOME/.local/bin"'
+          - 'curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b "$HOME/.local/bin"'
+          - '"$HOME/.local/bin/trivy" --version'
+
+          - 'echo "STEP 3: Scanning Docker image with Trivy"'
+          - '"$HOME/.local/bin/trivy" image --severity HIGH,CRITICAL --exit-code 0 aws-devsecops-lab:v1'
 
           - 'echo "STEP 3: Starting website container"'
           - 'docker run -d --name aws-devsecops-test -p 8080:80 aws-devsecops-lab:v1'
