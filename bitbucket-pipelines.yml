@@ -1,12 +1,20 @@
 pipelines:
   default:
     - step:
-        name: Build Docker Image
+        name: Build and Test Website
         services:
           - docker
         script:
-          - 'echo "STEP 1: Building website Docker image"'
+          - 'echo "STEP 1: Building Docker image"'
           - 'docker build -t aws-devsecops-lab:v1 .'
-          - 'echo "STEP 2: Listing Docker images"'
-          - 'docker images'
-          - 'echo "STEP 3: Docker image build completed"'
+          - 'echo "STEP 2: Starting website container"'
+          - 'docker run -d --name aws-devsecops-test -p 8080:80 aws-devsecops-lab:v1'
+          - 'echo "STEP 3: Waiting for Nginx to start"'
+          - 'sleep 3'
+          - 'echo "STEP 4: Testing website response"'
+          - 'curl -f http://localhost:8080'
+          - 'echo "STEP 5: Verifying website content"'
+          - 'curl -fsS http://localhost:8080 | grep -q "Welcome to AWS DevSecOps Lab!"'
+          - 'echo "STEP 6: Website test passed"'
+          - 'docker stop aws-devsecops-test'
+          - 'docker rm aws-devsecops-test'
