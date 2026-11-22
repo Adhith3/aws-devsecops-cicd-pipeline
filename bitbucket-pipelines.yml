@@ -2,13 +2,14 @@
 pipelines:
   default:
     - step:
-        name: Basic Shell Test
+        name: Docker Connectivity Test
         runs-on:
           - self.hosted
           - linux
         script:
-          - 'echo "STEP 1: Build container started"'
-          - whoami
-          - 'echo "STEP 2: Shell commands working"'
-          - pwd
-          - 'echo "STEP 3: Pipeline completed"'
+          - 'echo "STEP 1: Checking Docker CLI"'
+          - 'docker --version'
+          - 'echo "STEP 2: Checking Docker Engine"'
+          - 'docker info'
+          - 'echo "STEP 3: Listing containers"'
+          - 'docker ps -a'
