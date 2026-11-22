@@ -1,23 +1,14 @@
-
 pipelines:
   default:
     - step:
         name: Docker Connectivity Test
-        runs-on:
-          - self.hosted
-          - linux
         services:
           - docker
         script:
-          - 'echo "STEP 1: Checking Docker CLI"'
-          - 'docker --version'
-          - 'echo "STEP 2: Checking Docker Engine"'
-          - 'docker info'
-          - 'echo "STEP 3: Listing containers"'
-          - 'docker ps -a'
-          - 'echo "STEP 1: Checking Docker CLI"'
+          - echo "STEP 1: Checking Docker CLI"
           - docker --version
-          - 'echo "STEP 2: Checking Docker Engine"'
+          - echo "STEP 2: Checking Docker Engine"
           - docker info
-          - 'echo "STEP 3: Listing containers"'
+          - echo "STEP 3: Listing containers"
           - docker ps -a
+          - echo "STEP 4: Docker connectivity test completed"
