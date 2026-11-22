@@ -6,25 +6,28 @@ pipelines:
         services:
           - docker
         script:
-          - 'echo "STEP 1: Building Docker image"'
-          - 'docker build -t aws-devsecops-lab:v1 .'
+          - 'echo "STEP 1: Scanning Dockerfile with Checkov"'
+          - 'docker run --rm -v "$BITBUCKET_CLONE_DIR:/tf" bridgecrew/checkov --file /tf/Dockerfile --framework dockerfile'
 
-          - 'echo "STEP 2: Installing Trivy"'
+          - 'echo "STEP 2: Building Docker image"'
+          - 'docker build -t aws-devsecops-lab:v3 .'
+
+          - 'echo "STEP 3: Installing Trivy"'
           - 'mkdir -p "$HOME/.local/bin"'
           - 'curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b "$HOME/.local/bin"'
           - '"$HOME/.local/bin/trivy" --version'
 
-          - 'echo "STEP 3: Scanning Docker image with Trivy"'
-          - '"$HOME/.local/bin/trivy" image --severity HIGH,CRITICAL --exit-code 1 aws-devsecops-lab:v1'
+          - 'echo "STEP 4: Scanning Docker image with Trivy"'
+          - '"$HOME/.local/bin/trivy" image --severity HIGH,CRITICAL --exit-code 1 aws-devsecops-lab:v3'
 
-          - 'echo "STEP 3: Starting website container"'
-          - 'docker run -d --name aws-devsecops-test -p 8080:80 aws-devsecops-lab:v1'
+          - 'echo "STEP 5: Starting website container"'
+          - 'docker run -d --name aws-devsecops-test -p 8080:8080 aws-devsecops-lab:v3'
 
-          - 'echo "STEP 4: Waiting for Nginx to start"'
-          - 'sleep 3'
+          - 'echo "STEP 6: Waiting for Nginx to start"'
+          - 'sleep 10'
 
-          - 'echo "STEP 5: Testing website response"'
+          - 'echo "STEP 7: Testing website response"'
           - 'curl -fsS http://localhost:8080 | grep -q "Welcome to AWS DevSecOps Lab!"'
 
-          - 'echo "STEP 6: Website test passed"'
+          - 'echo "STEP 8: Website test passed"'
           - 'docker rm -f aws-devsecops-test'
