@@ -1,14 +1,12 @@
 pipelines:
   default:
     - step:
-        name: Docker Connectivity Test
+        name: Build Docker Image
         services:
           - docker
         script:
-          - "echo STEP 1: Checking Docker CLI"
-          - "docker --version"
-          - "echo STEP 2: Checking Docker Engine"
-          - "docker info"
-          - "echo STEP 3: Listing containers"
-          - "docker ps -a"
-          - "echo STEP 4: Docker connectivity test completed"
+          - echo "STEP 1: Building website Docker image"
+          - docker build -t aws-devsecops-lab:v1 .
+          - echo "STEP 2: Listing Docker images"
+          - docker images
+          - echo "STEP 3: Docker image build completed"
