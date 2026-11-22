@@ -1,20 +1,25 @@
+
 pipelines:
   default:
     - step:
-        name: Build and Test Website
+        name: Build, Scan and Test Website
         services:
           - docker
         script:
           - 'echo "STEP 1: Building Docker image"'
           - 'docker build -t aws-devsecops-lab:v1 .'
-          - 'echo "STEP 2: Starting website container"'
+
+          - 'echo "STEP 2: Scanning Docker image with Trivy"'
+          - 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL --exit-code 0 aws-devsecops-lab:v1'
+
+          - 'echo "STEP 3: Starting website container"'
           - 'docker run -d --name aws-devsecops-test -p 8080:80 aws-devsecops-lab:v1'
-          - 'echo "STEP 3: Waiting for Nginx to start"'
+
+          - 'echo "STEP 4: Waiting for Nginx to start"'
           - 'sleep 3'
-          - 'echo "STEP 4: Testing website response"'
-          - 'curl -f http://localhost:8080'
-          - 'echo "STEP 5: Verifying website content"'
+
+          - 'echo "STEP 5: Testing website response"'
           - 'curl -fsS http://localhost:8080 | grep -q "Welcome to AWS DevSecOps Lab!"'
+
           - 'echo "STEP 6: Website test passed"'
-          - 'docker stop aws-devsecops-test'
-          - 'docker rm aws-devsecops-test'
+          - 'docker rm -f aws-devsecops-test'
