@@ -1,3 +1,4 @@
+
 pipelines:
   default:
     - step:
@@ -6,8 +7,8 @@ pipelines:
           - self.hosted
           - linux
         script:
-          - echo "STEP 1: Build container started"
+          - 'echo "STEP 1: Build container started"'
           - whoami
-          - echo "STEP 2: Shell commands working"
+          - 'echo "STEP 2: Shell commands working"'
           - pwd
-          - echo "STEP 3: Pipeline completed"
+          - 'echo "STEP 3: Pipeline completed"'
