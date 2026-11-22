@@ -1,14 +1,27 @@
 pipelines:
   default:
     - step:
-        name: Docker Connectivity Test
+        name: Docker Environment Diagnosis
         runs-on:
           - self.hosted
           - linux
         script:
-          - echo "Testing Docker CLI"
-          - docker --version
-          - echo "Testing Docker daemon connectivity"
-          - docker info
-          - echo "Listing Docker containers"
-          - docker ps -a
+          - echo "BUILD CONTAINER STARTED"
+          - echo "Checking Docker CLI"
+          - |
+            if command -v docker >/dev/null 2>&1; then
+              echo "Docker CLI is installed"
+              docker --version
+            else
+              echo "Docker CLI NOT FOUND"
+            fi
+          - echo "Checking DOCKER_HOST"
+          - echo "${DOCKER_HOST:-DOCKER_HOST is not set}"
+          - echo "Checking Docker socket"
+          - |
+            if [ -S /var/run/docker.sock ]; then
+              echo "Docker socket is available"
+            else
+              echo "Docker socket is NOT available"
+            fi
+          - echo "DIAGNOSTIC COMPLETED"
