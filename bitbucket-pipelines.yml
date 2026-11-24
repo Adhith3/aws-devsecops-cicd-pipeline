@@ -42,3 +42,15 @@ pipelines:
           - 'echo "STEP 11: ECR image push completed"'
           - 'docker rm -f aws-devsecops-test'
           - 'echo "STEP 12: Test container cleanup completed"'
+
+          - 'echo "STEP 13: Creating image URI file"'
+          - 'echo "480214343740.dkr.ecr.ap-southeast-2.amazonaws.com/aws-devsecops-lab:$BITBUCKET_COMMIT" > image_uri.txt'
+
+          - 'echo "STEP 14: Packaging CodeDeploy revision"'
+          - 'tar -czf codedeploy-revision.tar.gz appspec.yml scripts image_uri.txt'
+
+          - 'echo "STEP 15: Uploading deployment package to S3"'
+          - 'docker run --rm -v "$BITBUCKET_CLONE_DIR:/workspace" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_DEFAULT_REGION amazon/aws-cli:latest s3 cp /workspace/codedeploy-revision.tar.gz s3://aws-devsecops-lab-codedeploy-480214343740/codedeploy-revision-$BITBUCKET_COMMIT.tar.gz'
+
+          - 'echo "STEP 16: Triggering AWS CodeDeploy"'
+          - 'docker run --rm -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_DEFAULT_REGION amazon/aws-cli:latest deploy create-deployment --application-name aws-devsecops-app --deployment-group-name aws-devsecops-dg --s3-location bucket=aws-devsecops-lab-codedeploy-480214343740,key=codedeploy-revision-$BITBUCKET_COMMIT.tar.gz,bundleType=tgz --description "Bitbucket commit $BITBUCKET_COMMIT"'
