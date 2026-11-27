@@ -16,8 +16,9 @@ pipelines:
           - 'docker save -o "$BITBUCKET_CLONE_DIR/aws-devsecops-lab-v5.tar" aws-devsecops-lab:v5'
 
           - 'echo "STEP 4: Scanning Docker image with Trivy"'
-          - 'mkdir -p "$HOME/.cache/trivy"'
-          - 'docker run --rm -v "$BITBUCKET_CLONE_DIR:/workspace" -v "$HOME/.cache/trivy:/root/.cache/" aquasec/trivy:0.76.2 image --input /workspace/aws-devsecops-lab-v5.tar --severity HIGH,CRITICAL --exit-code 1'
+
+
+          - 'docker run --rm -v "$BITBUCKET_CLONE_DIR:/workspace" aquasec/trivy:0.76.2 image --input /workspace/aws-devsecops-lab-v5.tar --severity HIGH,CRITICAL --exit-code 1'
 
           - 'echo "STEP 5: Starting website container"'
           - 'docker run -d --name aws-devsecops-test --read-only --tmpfs /tmp:rw,nosuid,size=64m,uid=101,gid=101 -p 8080:8080 aws-devsecops-lab:v5'
