@@ -47,3 +47,6 @@ pipelines:
 
           - 'echo "STEP 13: Creating image URI file"'
           - 'echo "480214343740.dkr.ecr.ap-southeast-2.amazonaws.com/aws-devsecops-lab:$BITBUCKET_COMMIT" > image_uri.txt'
+
+          - 'echo "STEP 14: Deploying application to Amazon ECS"'
+          - 'docker run --rm --entrypoint /bin/sh -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_DEFAULT_REGION -e BITBUCKET_COMMIT -v "$BITBUCKET_CLONE_DIR:/workspace" -w /workspace amazon/aws-cli:latest scripts/deploy_ecs.sh'
