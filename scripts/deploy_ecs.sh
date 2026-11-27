@@ -6,11 +6,10 @@ REGION="ap-southeast-2"
 CLUSTER="devsecops-ecs-lab"
 SERVICE="aws-devsecops-lab-service"
 TASK_FAMILY="aws-devsecops-lab"
-CONTAINER_NAME="Main"
 
 IMAGE_URI="480214343740.dkr.ecr.${REGION}.amazonaws.com/aws-devsecops-lab:${BITBUCKET_COMMIT}"
 
-export CONTAINER_NAME IMAGE_URI
+export IMAGE_URI
 
 echo "STEP 14: Finding current ECS task definition"
 
@@ -38,14 +37,13 @@ import os
 with open("current-task-definition.json") as f:
     task = json.load(f)
 
-container_name = os.environ["CONTAINER_NAME"]
-image_uri = os.environ["IMAGE_URI"]
+containers = task["containerDefinitions"]
 
-matches = [c for c in task["containerDefinitions"] if c["name"] == container_name]
-if len(matches) != 1:
-    raise SystemExit("Expected exactly one container named " + container_name)
+if len(containers) != 1:
+    raise SystemExit("Expected exactly one container; found " + str(len(containers)))
 
-matches[0]["image"] = image_uri
+print("Updating container:", containers[0]["name"])
+containers[0]["image"] = os.environ["IMAGE_URI"]
 
 for field in (
     "taskDefinitionArn", "revision", "status", "requiresAttributes",
