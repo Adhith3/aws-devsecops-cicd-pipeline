@@ -10,18 +10,18 @@ pipelines:
           - 'docker run --rm -v "$BITBUCKET_CLONE_DIR:/tf" bridgecrew/checkov --file /tf/Dockerfile --framework dockerfile'
 
           - 'echo "STEP 2: Building Docker image"'
-          - 'docker build -t aws-devsecops-lab:v3 .'
+          - 'docker build -t aws-devsecops-lab:v5 .'
 
           - 'echo "STEP 3: Installing Trivy"'
           - 'mkdir -p "$HOME/.local/bin"'
-          - 'curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b "$HOME/.local/bin"'
+          - 'curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b "$HOME/.local/bin" v0.76.2'
           - '"$HOME/.local/bin/trivy" --version'
 
           - 'echo "STEP 4: Scanning Docker image with Trivy"'
-          - '"$HOME/.local/bin/trivy" image --severity HIGH,CRITICAL --exit-code 1 aws-devsecops-lab:v3'
+          - '"$HOME/.local/bin/trivy" image --severity HIGH,CRITICAL --exit-code 1 aws-devsecops-lab:v5'
 
           - 'echo "STEP 5: Starting website container"'
-          - 'docker run -d --name aws-devsecops-test -p 8080:8080 aws-devsecops-lab:v3'
+          - 'docker run -d --name aws-devsecops-test -p 8080:8080 aws-devsecops-lab:v5'
 
           - 'echo "STEP 6: Waiting for Nginx to start"'
           - 'sleep 10'
@@ -34,7 +34,7 @@ pipelines:
           - 'docker run --rm -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_DEFAULT_REGION amazon/aws-cli:latest ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin 480214343740.dkr.ecr.ap-southeast-2.amazonaws.com'
 
           - 'echo "STEP 9: Tagging Docker image for ECR"'
-          - 'docker tag aws-devsecops-lab:v3 480214343740.dkr.ecr.ap-southeast-2.amazonaws.com/aws-devsecops-lab:$BITBUCKET_COMMIT'
+          - 'docker tag aws-devsecops-lab:v5 480214343740.dkr.ecr.ap-southeast-2.amazonaws.com/aws-devsecops-lab:$BITBUCKET_COMMIT'
 
           - 'echo "STEP 10: Pushing Docker image to ECR"'
           - 'docker push 480214343740.dkr.ecr.ap-southeast-2.amazonaws.com/aws-devsecops-lab:$BITBUCKET_COMMIT'
