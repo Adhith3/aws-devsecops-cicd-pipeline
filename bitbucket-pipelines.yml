@@ -14,6 +14,7 @@ pipelines:
 
           - 'echo "STEP 3: Exporting Docker image for Trivy"'
           - 'docker save -o "$BITBUCKET_CLONE_DIR/aws-devsecops-lab-v5.tar" aws-devsecops-lab:v5'
+          - 'chmod 644 "$BITBUCKET_CLONE_DIR/aws-devsecops-lab-v5.tar"'
 
           - 'echo "STEP 4: Scanning Docker image with Trivy"'
 
