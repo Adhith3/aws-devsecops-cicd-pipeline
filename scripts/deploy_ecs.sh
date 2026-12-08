@@ -2,12 +2,16 @@
 #!/bin/bash
 set -e
 
-REGION="ap-southeast-2"
+AWS_ACCOUNT_ID="${AWS_ACCOUNT_ID:?AWS_ACCOUNT_ID is not set}"
+REGION="${AWS_DEFAULT_REGION:?AWS_DEFAULT_REGION is not set}"
+ECR_REPOSITORY="${ECR_REPOSITORY:?ECR_REPOSITORY is not set}"
+BITBUCKET_COMMIT="${BITBUCKET_COMMIT:?BITBUCKET_COMMIT is not set}"
+
 CLUSTER="devsecops-ecs-lab"
 SERVICE="aws-devsecops-lab-service"
-TASK_FAMILY="aws-devsecops-lab"
 
-IMAGE_URI="480214343740.dkr.ecr.${REGION}.amazonaws.com/aws-devsecops-lab:${BITBUCKET_COMMIT}"
+REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com"
+IMAGE_URI="${REGISTRY}/${ECR_REPOSITORY}:${BITBUCKET_COMMIT}"
 
 export IMAGE_URI
 
